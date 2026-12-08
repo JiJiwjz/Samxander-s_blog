@@ -90,62 +90,66 @@ const avatar = avatarModule.default
       </Section>
       <div id='papers' class='scroll-mt-24'>
         <Section title='Papers' layout='top'>
-          <ShowcaseCard
-            id='r3'
-            status='Arxiv 2026'
-            heading='h3'
-            layout='landscape'
-            title='R³: Region-Relation Reasoning for All-in-One Image Restoration'
-            links={[
-              { label: 'Paper', icon: 'document', href: 'https://arxiv.org/abs/2612.08933' },
-              { label: 'Website', icon: 'earth' },
-              { label: 'Code', icon: 'github' }
-            ]}
-          >
-            <div
-              slot='cover'
-              id='r3-preview'
-              class='relative aspect-video w-full bg-cover bg-center'
-              style={{ backgroundImage: `url("${r3Poster.src}")` }}
+          <div class='grid auto-rows-fr gap-y-6'>
+            <ShowcaseCard
+              id='r3'
+              status='Arxiv 2026'
+              heading='h3'
+              layout='landscape'
+              title='R³: Region-Relation Reasoning for All-in-One Image Restoration'
+              links={[
+                { label: 'Paper', icon: 'document', href: 'https://arxiv.org/abs/2612.08933' },
+                { label: 'Website', icon: 'earth' },
+                { label: 'Code', icon: 'github' }
+              ]}
             >
-              <iframe id='r3-cover' src={r3Cover} title='R³ animated cover' tabindex='-1'
-                aria-hidden='true' loading='eager' class='pointer-events-none absolute inset-0 size-full border-0' />
-              <button type='button' aria-label='Play R³ demo'
-                class='absolute inset-0 size-full cursor-pointer bg-transparent p-0 focus-visible:outline-offset-[-3px]'>
-                <video id='r3-demo' width={r3Poster.width} height={r3Poster.height} aria-hidden='true'
-                  muted playsinline preload='none' class='pointer-events-none block size-full'>
-                  <source src={r3Webm} type='video/webm; codecs="vp9"' />
-                  <source src={r3Video} type='video/mp4' />
-                </video>
-              </button>
-            </div>
-            <p class='text-sm leading-relaxed text-muted-foreground'>
-              <strong class='whitespace-nowrap font-bold text-foreground underline underline-offset-2'>Jiazhe Wei</strong>,
-              Kangbiao Shi, Pengwei Zhang, Wei Dong, Haofei Qian, Peng Wu, Axi Niu, Qingsen Yan<sup>†</sup>
-            </p>
-            <noscript><a href={r3Video}>Watch the R³ demo</a></noscript>
-          </ShowcaseCard>
-          <ShowcaseCard
-            id='finest'
-            status='Arxiv 2026'
-            heading='h3'
-            layout='landscape'
-            title='FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback'
-            links={[
-              { label: 'Paper', icon: 'document', href: 'https://arxiv.org/abs/2612.04960' },
-              { label: 'Website', icon: 'earth', href: 'https://awilekong.github.io/FINEST-Paper/' },
-              { label: 'Code', icon: 'github', href: 'https://github.com/Awilekong/FINEST' }
-            ]}
-          >
-            <Image slot='cover' src={finestPreview} alt='FINEST benchmark overview showing insertion tasks, exploratory demonstrations, policy comparisons and real-robot validation'
-              widths={[320, 512, 768]} sizes='(min-width: 640px) 16rem, calc(100vw - 4rem)'
-              loading='lazy' class='block h-auto w-full' />
-            <p class='text-sm leading-relaxed text-muted-foreground'>
-              Pengwei Zhang, Weigang Xue, Shangxuan Zhang, Kailin Lyu, Mengyang Li, Yongwei Zhang, Yongen Zhao, Yiman Li,
-              <strong class='whitespace-nowrap font-bold text-foreground underline underline-offset-2'>Jiazhe Wei</strong>,
-              Xinpan Meng, Zhenghua Ma, Fang Deng, Hao Sun, Ce Hao, Long Cheng
-            </p>
-          </ShowcaseCard>
+              <div
+                slot='cover'
+                id='r3-preview'
+                class='relative aspect-video w-full bg-cover bg-center'
+                style={{ backgroundImage: `url("${r3Poster.src}")` }}
+              >
+                <iframe id='r3-cover' src={r3Cover} title='R³ animated cover' tabindex='-1'
+                  aria-hidden='true' loading='eager' class='pointer-events-none absolute inset-0 size-full border-0' />
+                <button type='button' aria-label='Play R³ demo'
+                  class='absolute inset-0 size-full cursor-pointer bg-transparent p-0 focus-visible:outline-offset-[-3px]'>
+                  <video id='r3-demo' width={r3Poster.width} height={r3Poster.height} aria-hidden='true'
+                    muted playsinline preload='none' class='pointer-events-none block size-full'>
+                    <source src={r3Webm} type='video/webm; codecs="vp9"' />
+                    <source src={r3Video} type='video/mp4' />
+                  </video>
+                </button>
+              </div>
+              <p class='text-sm leading-relaxed text-muted-foreground'>
+                <strong class='whitespace-nowrap font-bold text-foreground underline underline-offset-2'>Jiazhe Wei</strong>,
+                Kangbiao Shi, Pengwei Zhang, Wei Dong, Haofei Qian, Peng Wu, Axi Niu, Qingsen Yan<sup>†</sup>
+              </p>
+              <noscript><a href={r3Video}>Watch the R³ demo</a></noscript>
+            </ShowcaseCard>
+            <ShowcaseCard
+              id='finest'
+              status='Arxiv 2026'
+              heading='h3'
+              layout='landscape'
+              title='FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback'
+              links={[
+                { label: 'Paper', icon: 'document', href: 'https://arxiv.org/abs/2612.04960' },
+                { label: 'Website', icon: 'earth', href: 'https://awilekong.github.io/FINEST-Paper/' },
+                { label: 'Code', icon: 'github', href: 'https://github.com/Awilekong/FINEST' }
+              ]}
+            >
+              <div slot='cover' class='flex aspect-video w-full items-center bg-white'>
+                <Image src={finestPreview} alt='FINEST benchmark overview showing insertion tasks, exploratory demonstrations, policy comparisons and real-robot validation'
+                  widths={[320, 512, 768]} sizes='(min-width: 640px) 16rem, calc(100vw - 4rem)'
+                  loading='lazy' class='block h-auto w-full' />
+              </div>
+              <p class='text-sm leading-relaxed text-muted-foreground'>
+                Pengwei Zhang, Weigang Xue, Shangxuan Zhang, Kailin Lyu, Mengyang Li, Yongwei Zhang, Yongen Zhao, Yiman Li,
+                <strong class='whitespace-nowrap font-bold text-foreground underline underline-offset-2'>Jiazhe Wei</strong>,
+                Xinpan Meng, Zhenghua Ma, Fang Deng, Hao Sun, Ce Hao, Long Cheng
+              </p>
+            </ShowcaseCard>
+          </div>
         </Section>
       </div>
 
@@ -237,7 +241,9 @@ const avatar = avatarModule.default
 </script>
 
 <style is:global>
-  #papers article + article { margin-block-start: 1.75rem; }
+  @media (max-width: 639px) {
+    #papers .landscape-card { grid-template-rows: auto 1fr; }
+  }
 
   #r3-demo { opacity: 0; }
   #r3-preview[data-video] #r3-demo { opacity: 1; }
