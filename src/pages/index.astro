@@ -20,14 +20,8 @@ import r3Poster from '@/assets/r3-nh-haze-24-poster.jpg'
 import zhongguancunAcademyLogo from '@/assets/zhongguancun-academy.png'
 import config from '@/site-config'
 
-const languages = ['C++', 'Python']
-const framework = ['Pytorch', 'OpenCV', 'ROS']
-const research = ['Image Restoration', 'Robotics']
-
 const sidebarSkills = [
-  { title: 'Languages', skills: languages },
-  { title: 'Framework', skills: framework },
-  { title: 'Research', skills: research }
+  { title: 'Research', skills: ['All-in-One Image Restoration', 'Contact-Rich Manipulation'] }
 ]
 
 const imagePath = config.logo.src
@@ -90,7 +84,7 @@ const avatar = avatarModule.default
       </Section>
       <div id='papers' class='scroll-mt-24'>
         <Section title='Papers' layout='top'>
-          <div class='paper-list grid auto-rows-fr grid-cols-1 gap-x-5 gap-y-6'>
+          <div class='paper-list grid grid-cols-1 items-start gap-x-5 gap-y-6'>
             <ShowcaseCard
               id='r3'
               status='Arxiv 2026'
@@ -244,10 +238,6 @@ const avatar = avatarModule.default
   #papers { container: papers / inline-size; }
   @container papers (min-width: 40rem) {
     #papers .paper-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @container papers (width < 40rem) {
-    #papers .card-details { justify-content: center; }
-    #papers .card-links { margin-top: 0; }
   }
 
   #r3-demo { opacity: 0; }
