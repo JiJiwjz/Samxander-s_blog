@@ -83,7 +83,7 @@ const avatar = avatarModule.default
         </p>
         <Button title='More about me' class='w-fit self-end' href='/about' variant='ahead' />
       </Section>
-      <div id='news' class='scroll-mt-24'>
+      <div id='news'>
         <Section title='News' layout='top'>
           <ul class='list-none space-y-2 p-0 text-sm'>
             <li class='flex items-baseline gap-x-4'>
@@ -252,6 +252,7 @@ const avatar = avatarModule.default
 </script>
 
 <style is:global>
+  #news { scroll-margin-top: 6rem; }
   #papers { container: papers / inline-size; }
   @container papers (min-width: 40rem) {
     #papers .paper-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
