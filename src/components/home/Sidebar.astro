@@ -34,7 +34,7 @@ const { avatar, name, subtitle, status, location, emails, contacts, cvUrl, skill
 
 <aside
   id='sidebar'
-  class='animate flex flex-col items-center gap-y-5 rounded-3xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card-bg))] p-6 text-[hsl(var(--card-fg))] lg:sticky lg:top-24 lg:items-start lg:self-start'
+  class='animate flex flex-col items-center gap-y-5 rounded-3xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card-bg))] p-6 text-[hsl(var(--card-fg))] max-[359px]:px-4 lg:sticky lg:top-24 lg:items-start lg:self-start'
 >
   <Image
     src={avatar}
@@ -80,35 +80,36 @@ const { avatar, name, subtitle, status, location, emails, contacts, cvUrl, skill
     }
   </div>
 
-  <div class='flex flex-wrap items-center gap-2'>
+  <div class='flex w-full max-w-sm items-center justify-between gap-2'>
+    <div class='flex flex-wrap items-center gap-1 sm:gap-2'>
+      {
+        contacts.map((contact) => (
+          <a
+            href={contact.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label={contact.label}
+            title={contact.label}
+            class='inline-flex size-8 items-center justify-center rounded-full bg-[hsl(var(--card-link)/0.1)] text-[hsl(var(--card-link))] transition-colors hover:bg-[hsl(var(--card-link)/0.18)]'
+          >
+            <Icon name={contact.icon} class='size-4' />
+          </a>
+        ))
+      }
+    </div>
     {
-      contacts.map((contact) => (
-        <a
-          href={contact.href}
-          target='_blank'
-          rel='noopener noreferrer'
-          aria-label={contact.label}
-          title={contact.label}
-          class='inline-flex size-8 items-center justify-center rounded-full bg-[hsl(var(--card-link)/0.1)] text-[hsl(var(--card-link))] transition-colors hover:bg-[hsl(var(--card-link)/0.18)]'
+      cvUrl && (
+        <button
+          id='cv-download-trigger'
+          type='button'
+          class='inline-flex shrink-0 items-center justify-center gap-x-1.5 whitespace-nowrap rounded-full border border-[hsl(var(--card-link)/0.32)] bg-[hsl(var(--card-link)/0.12)] px-2 py-1.5 text-sm font-medium text-[hsl(var(--card-link))] transition-colors hover:bg-[hsl(var(--card-link)/0.22)] sm:px-2.5'
         >
-          <Icon name={contact.icon} class='size-4' />
-        </a>
-      ))
+          <Icon name='document' class='size-4' />
+          Download CV
+        </button>
+      )
     }
   </div>
-
-  {
-    cvUrl && (
-      <button
-        id='cv-download-trigger'
-        type='button'
-        class='inline-flex w-full items-center justify-center gap-x-1.5 rounded-full border border-[hsl(var(--card-link)/0.32)] bg-[hsl(var(--card-link)/0.12)] px-3 py-1.5 text-sm font-medium text-[hsl(var(--card-link))] transition-colors hover:bg-[hsl(var(--card-link)/0.22)] lg:w-auto'
-      >
-        <Icon name='document' class='size-4' />
-        Download CV
-      </button>
-    )
-  }
 
   <hr class='hidden w-full border-[hsl(var(--card-border))] lg:block' />
 
