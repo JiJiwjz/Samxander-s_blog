@@ -11,6 +11,7 @@ import Sidebar from '@/components/home/Sidebar.astro'
 import AwardCard from '@/components/honors/AwardCard.astro'
 import ProjectCard from '@/components/projects/ProjectCard.astro'
 import ShowcaseCard from '@/components/projects/ShowcaseCard.astro'
+import finestPreview from '@/assets/finest-preview.webp'
 import nwpuLogo from '@/assets/nwpu.png'
 import r3Video from '@/assets/r3-nh-haze-24.mp4?url'
 import r3Webm from '@/assets/r3-nh-haze-24.webm?url'
@@ -124,6 +125,27 @@ const avatar = avatarModule.default
             </p>
             <noscript><a href={r3Video}>Watch the R³ demo</a></noscript>
           </ShowcaseCard>
+          <ShowcaseCard
+            id='finest'
+            status='Arxiv 2026'
+            heading='h3'
+            layout='landscape'
+            title='FINEST: A Benchmark for Submillimeter Robotic Insertion with Exploratory Demonstrations and Force Feedback'
+            links={[
+              { label: 'Paper', icon: 'document', href: 'https://arxiv.org/abs/2612.04960' },
+              { label: 'Website', icon: 'earth', href: 'https://awilekong.github.io/FINEST-Paper/' },
+              { label: 'Code', icon: 'github', href: 'https://github.com/Awilekong/FINEST' }
+            ]}
+          >
+            <Image slot='cover' src={finestPreview} alt='Robot gripper aligning a triangular peg with its matching hole'
+              widths={[320, 512, 768]} sizes='(min-width: 640px) 16rem, calc(100vw - 4rem)'
+              loading='lazy' class='block h-auto w-full' />
+            <p class='text-sm leading-relaxed text-muted-foreground'>
+              Pengwei Zhang, Weigang Xue, Shangxuan Zhang, Kailin Lyu, Mengyang Li, Yongwei Zhang, Yongen Zhao, Yiman Li,
+              <strong class='whitespace-nowrap font-bold text-foreground underline underline-offset-2'>Jiazhe Wei</strong>,
+              Xinpan Meng, Zhenghua Ma, Fang Deng, Hao Sun, Ce Hao, Long Cheng
+            </p>
+          </ShowcaseCard>
         </Section>
       </div>
 
@@ -215,6 +237,8 @@ const avatar = avatarModule.default
 </script>
 
 <style is:global>
+  #papers article + article { margin-block-start: 1.75rem; }
+
   #r3-demo { opacity: 0; }
   #r3-preview[data-video] #r3-demo { opacity: 1; }
   #r3-preview[data-video] #r3-cover { visibility: hidden; }
